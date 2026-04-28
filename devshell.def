@@ -1,0 +1,19 @@
+Bootstrap: docker
+From: ubuntu:22.04
+
+%post
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        ca-certificates curl wget git gnupg \
+        build-essential pkg-config \
+        python3 python3-pip python3-venv \
+        ripgrep fd-find tmux vim less \
+        openssh-client
+    # Node.js 20 LTS (for npm-installed Claude Code, optional since native installer doesn't need it)
+    curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+    apt-get install -y nodejs
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+
+%environment
+    export LC_ALL=C.UTF-8
+    export LANG=C.UTF-8
