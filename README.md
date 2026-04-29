@@ -45,8 +45,15 @@ Use `bigdiesel-dev` for VS Code and modern-userspace work; use `diesel` for plai
 Verify both:
 
 ```
-ssh diesel 'cat /etc/os-release | head -2'           # CentOS Linux 7
-ssh -t bigdiesel-dev 'cat /etc/os-release | head -2' # Ubuntu 22.04
+# Standard SSH
+ssh diesel
+cat /etc/os-release | head -2    # Should be CentOS Linux 7
+exit
+
+# Container SSH
+ssh -t bigdiesel-dev
+cat /etc/os-release | head -2    # Should be Ubuntu 22.04
+exit
 ```
 
 ### 3. VS Code
